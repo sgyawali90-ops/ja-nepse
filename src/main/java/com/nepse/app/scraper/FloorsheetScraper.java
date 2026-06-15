@@ -34,16 +34,15 @@ public class FloorsheetScraper {
 
                     if (cols.size() < 8) continue;
 
-                    Trade t = new Trade(
-                            cols.get(1).text(),
-                            cols.get(2).text(),
-                            cols.get(3).text(),
-                            cols.get(4).text(),
-                            Integer.parseInt(cols.get(5).text().replace(",", "")),
-                            Double.parseDouble(cols.get(6).text().replace(",", "")),
-                            Double.parseDouble(cols.get(7).text().replace(",", ""))
-                    );
-
+Trade t = new Trade(
+    cols.get(1).text(),   // contract
+    cols.get(2).text(),   // symbol
+    cols.get(3).text(),   // buyer
+    cols.get(4).text(),   // seller
+    Integer.parseInt(cols.get(5).text().replace(",", "")),
+    Double.parseDouble(cols.get(6).text().replace(",", "")),
+    Double.parseDouble(cols.get(7).text().replace(",", ""))
+);
                     trades.add(t);
                 }
 
